@@ -1,0 +1,54 @@
+/* Vonko Mini Games - base styles (Theme: Logo Classic) */
+
+:root {
+  --bg: #ffffff;
+  --ink: #353537;
+  --pink: #f0629f;
+  --orange: #f2593a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Josefin Sans", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+/* Home page: logo in the centre of the screen */
+.home {
+  min-height: 100vh;   /* fallback for older browsers */
+  min-height: 100dvh;  /* correct height on phones with moving address bars */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* keep content away from notches and system bars (iPhone, Android) */
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+           max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+}
+
+.logo {
+  display: block;
+  width: min(82vw, 560px);
+  height: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

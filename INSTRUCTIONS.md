@@ -8,9 +8,11 @@ Update it whenever the owner gives a new instruction.
 1. **Keep things tidy.** Files and folders must be in a neat, clear order.
 2. **Do not put everything in one file.** Split the code into separate files (HTML, CSS, JavaScript) and folders when needed.
 3. **Use simple English.** All text on the website must be in simple English.
+4. **Work well on every device.** Every page must look good and work well on PC, mobile, iOS and Android.
 
 ## Update log
 
 | # | Date | Change |
 |---|------|--------|
 | 1 | 2026-12-02 | Added rules 1, 2 and 3 |
+| 2 | 2026-12-02 | Added rule 4 (all devices) |
