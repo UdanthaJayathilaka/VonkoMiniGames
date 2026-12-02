@@ -19,3 +19,4 @@ Update it whenever the owner gives a new instruction.
 | 3 | 2026-12-02 | New intro page: `index.html` plays the logo animation by itself (no start button, no sound button), then opens `home.html`. Files: `css/intro.css`, `js/sound.js`, `js/effects.js`, `js/intro.js` |
 | 4 | 2026-12-02 | Intro keeps its sound (starts on first tap if the browser blocks it). Refreshing the home page shows the intro again (`js/home.js`) |
 | 5 | 2026-12-02 | One page only: logo animation plays, the logo flies up into the header, then game cards pop in. Removed `home.html`, `js/home.js`, `css/style.css`. New file: `css/page.css`. Refresh always plays the intro again |
+| 6 | 2026-12-02 | Added `?v=` to CSS and JS links so phones do not use old cached files. `home.html` now only sends people to `index.html` |
