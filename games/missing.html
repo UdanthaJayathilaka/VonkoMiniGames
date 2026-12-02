@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffafc">
+<meta name="description" content="What's Missing? Remember the pictures and find the one that is gone.">
+<title>What's Missing? - Vonko Studio</title>
+<link rel="icon" href="../assets/images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap">
+<link rel="stylesheet" href="../css/game.css?v=1">
+<link rel="stylesheet" href="../css/missing.css?v=1">
+</head>
+<body class="game">
+<header class="gtop">
+  <a class="back" href="../index.html?skip=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
+  <h1>What's Missing?</h1>
+  <span></span>
+</header>
+<main class="gmain">
+  <div class="stats"><span class="pill" id="round">Round 1</span><span class="pill" id="points">Points: 0</span></div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="timer" aria-hidden="true"><span id="bar"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="answer" id="answer" hidden></div>
+  <div class="actions" id="actions"></div>
+  <button class="btn ghost" id="again" type="button">Start over</button>
+</main>
+<script src="../js/icons.js?v=1"></script>
+<script src="../js/missing.js?v=1"></script>
+</body>
+</html>

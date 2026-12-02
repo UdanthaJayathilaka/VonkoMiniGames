@@ -29,7 +29,8 @@ function play(){
   at(5.3,fly);
 }
 
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){body.classList.add("still");dock()}
+/* ?skip=1 (used by the Home button in games) and reduced motion go straight to the page */
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||location.search.indexOf("skip")>-1){body.classList.add("still");dock()}
 else{
   document.getElementById("skip").addEventListener("click",fly);
   /* the browser only allows sound after a tap, so one tap starts both the animation and the sound */

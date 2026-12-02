@@ -16,7 +16,7 @@ body:not(.docked){overflow:hidden}
 .tagline{margin:8px 0 24px;font-size:clamp(1.1rem,4.5vw,1.6rem);font-weight:600;color:#353537;opacity:0}
 
 .cards{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.card{opacity:0;color:#fff;border-radius:24px;padding:20px 16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+.card{position:relative;opacity:0;color:#fff;border-radius:24px;padding:20px 16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 20px rgba(0,0,0,.12)}
 .card h2{margin:0;font-size:1.25rem}
 .card p{margin:0;font-size:1rem;opacity:.9}
@@ -29,3 +29,9 @@ body:not(.docked){overflow:hidden}
 @keyframes rise-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes card-in{0%{opacity:0;transform:translateY(50px) scale(.6) rotate(-6deg)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.docked .tagline,.docked .card{animation:none;opacity:1}}
+
+/* playable cards: the whole card is one big link */
+.card-link{color:inherit;text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;border-radius:24px}
+.card:focus-within{outline:3px solid #353537;outline-offset:3px}
+.card-link:focus-visible{outline:none}

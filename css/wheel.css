@@ -1,0 +1,21 @@
+/* Vonko Mini Games - Lucky Wheel */
+.wheel-box{position:relative;width:min(88vw,420px);aspect-ratio:1;margin-top:18px}
+.wheel{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(240,98,159,.35))}
+.wheel text{font-family:inherit;font-weight:600;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.18);stroke-width:1.2px;stroke-linejoin:round}
+.light-a{animation:blink 1s steps(1) infinite}
+.light-b{animation:blink 1s steps(1) infinite reverse}
+@keyframes blink{50%{opacity:.25}}
+.pointer{position:absolute;left:50%;top:-4%;width:12%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.pointer svg{display:block;width:100%;height:auto}
+
+.hint{margin:0;font-size:1.05rem;color:#6b6b70}
+
+/* result pop-up */
+.result{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(53,53,55,.45)}
+.result[hidden]{display:none}
+.card-win{width:min(90vw,360px);background:#fff;border-radius:28px;padding:28px 22px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.win-ico{display:grid;place-items:center;width:110px;height:110px;margin:-70px auto 12px;border-radius:50%;border:6px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.2);animation:bounce 1s ease-in-out .4s infinite}
+.card-win h2{margin:0 0 6px;font-size:2rem}
+.card-win p{margin:0 0 20px;font-size:1.1rem;color:#6b6b70}
+@keyframes pop{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes bounce{50%{transform:translateY(-8px)}}

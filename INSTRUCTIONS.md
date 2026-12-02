@@ -22,3 +22,4 @@ Update it whenever the owner gives a new instruction.
 | 6 | 2026-12-02 | Added `?v=` to CSS and JS links so phones do not use old cached files. `home.html` now only sends people to `index.html` |
 | 7 | 2026-12-02 | `home.html` now sends people to `index.html?v=3` so an old cached intro can not loop |
 | 8 | 2026-12-02 | Intro starts with a "Tap to play" button so the sound always works (browsers need one tap first) |
+| 9 | 2026-12-02 | Added 2 games for TikTok Live: Lucky Wheel (`games/wheel.html`) and What's Missing? (`games/missing.html`). Shared files: `css/game.css`, `js/icons.js` (SVG icons, no emojis). Home button uses `index.html?skip=1` to skip the intro |
