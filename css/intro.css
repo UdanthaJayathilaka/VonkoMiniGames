@@ -55,8 +55,16 @@ html,body{margin:0;height:100%;background:#fff;font-family:"Lexend",system-ui,sa
 .docked .stage{display:none}
 
 /* small skip button */
-.skip{position:absolute;z-index:5;pointer-events:auto;cursor:pointer;right:16px;top:calc(env(safe-area-inset-top) + 16px);min-height:44px;
+.skip{display:none;position:absolute;z-index:5;pointer-events:auto;cursor:pointer;right:16px;top:calc(env(safe-area-inset-top) + 16px);min-height:44px;
   padding:0 18px;border-radius:999px;border:2px solid #f6c9d6;background:#fff;color:#353537;font:inherit;font-size:1rem}
 .skip:focus-visible{outline:3px solid #353537;outline-offset:3px}
+.play .skip{display:inline-block}
 .flying .skip{display:none}
 @media (prefers-reduced-motion:reduce){.waves path{animation:none}}
+
+/* start button: one tap starts the animation and the sound */
+.start{position:absolute;z-index:5;pointer-events:auto;cursor:pointer;font:inherit;font-weight:600;border:0;color:#fff;
+  background:linear-gradient(90deg,#f0629f,#f2593a);border-radius:999px;padding:14px 30px;font-size:1.15rem;min-height:48px;
+  box-shadow:0 6px 18px rgba(240,98,159,.4);margin-top:min(58vw,300px)}
+.start:focus-visible{outline:3px solid #353537;outline-offset:3px}
+.play .start{display:none}
