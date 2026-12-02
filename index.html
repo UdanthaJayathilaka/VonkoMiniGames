@@ -9,9 +9,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600&display=swap">
 <link rel="stylesheet" href="css/intro.css">
-<noscript><meta http-equiv="refresh" content="0; url=home.html"></noscript>
+<link rel="icon" href="assets/images/logo.png">
+<link rel="stylesheet" href="css/page.css">
+<noscript><style>#logo,.card,.tagline{opacity:1}</style></noscript>
 </head>
 <body>
+<header class="top"><div class="slot" id="slot"></div></header>
+<main class="page">
+  <h1 class="visually-hidden">Vonko Studio mini games</h1>
+  <p class="tagline">Fun mini games. Coming soon!</p>
+  <ul class="cards">
+    <li class="card" style="--i:0;--c1:#f0629f;--c2:#f2593a"><span class="num">1</span><h2>Game 1</h2><p>Coming soon</p></li>
+    <li class="card" style="--i:1;--c1:#19b7a3;--c2:#5ac8fa"><span class="num">2</span><h2>Game 2</h2><p>Coming soon</p></li>
+    <li class="card" style="--i:2;--c1:#ffc233;--c2:#f2593a"><span class="num">3</span><h2>Game 3</h2><p>Coming soon</p></li>
+    <li class="card" style="--i:3;--c1:#b57cff;--c2:#f0629f"><span class="num">4</span><h2>Game 4</h2><p>Coming soon</p></li>
+  </ul>
+</main>
 <div class="stage" id="stage">
   <svg id="logo" viewBox="150 560 1300 460" role="img" aria-label="Vonko Studio logo">
     <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="195" y1="0" x2="1405" y2="0">
@@ -34,7 +47,7 @@
     <path fill="#19b7a3" fill-opacity=".6" d="M0 80q150-70 300 0t300 0t300 0t300 0t300 0t300 0t300 0t300 0V200H0z"/>
     <path fill="#f2593a" fill-opacity=".6" d="M0 100q150-70 300 0t300 0t300 0t300 0t300 0t300 0t300 0t300 0V200H0z"/>
     <path fill="#f0629f" fill-opacity=".75" d="M0 125q150-70 300 0t300 0t300 0t300 0t300 0t300 0t300 0t300 0V200H0z"/></svg></div>
-  <a class="skip" id="skip" href="home.html">Skip</a>
+  <button class="skip" id="skip" type="button">Skip</button>
 </div>
 <script src="js/sound.js"></script>
 <script src="js/effects.js"></script>

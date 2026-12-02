@@ -1,0 +1,31 @@
+/* Vonko Mini Games - page styles (header and game cards) */
+
+body:not(.docked){overflow:hidden}
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header: the logo lands in this slot */
+.top{display:flex;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+.slot{width:min(60vw,260px);aspect-ratio:1300/460}
+.slot #logo{width:100%;height:auto;opacity:1;position:static}
+
+.page{max-width:960px;margin:0 auto;text-align:center;
+  padding:8px max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+
+.tagline{margin:8px 0 24px;font-size:clamp(1.1rem,4.5vw,1.6rem);font-weight:600;color:#353537;opacity:0}
+
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{opacity:0;color:#fff;border-radius:24px;padding:20px 16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.card h2{margin:0;font-size:1.25rem}
+.card p{margin:0;font-size:1rem;opacity:.9}
+.num{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.28);font-size:1.4rem;font-weight:600}
+@media (hover:hover){.card{transition:transform .2s ease}.card:hover{transform:translateY(-6px) rotate(-1deg)}}
+
+/* the page builds after the logo lands */
+.docked .tagline{animation:rise-in .6s ease-out .1s both}
+.docked .card{animation:card-in .6s cubic-bezier(.2,1.6,.4,1) calc(.3s + var(--i)*.12s) both}
+@keyframes rise-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes card-in{0%{opacity:0;transform:translateY(50px) scale(.6) rotate(-6deg)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.docked .tagline,.docked .card{animation:none;opacity:1}}
