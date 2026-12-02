@@ -16,3 +16,4 @@ Update it whenever the owner gives a new instruction.
 |---|------|--------|
 | 1 | 2026-12-02 | Added rules 1, 2 and 3 |
 | 2 | 2026-12-02 | Added rule 4 (all devices) |
+| 3 | 2026-12-02 | New intro page: `index.html` plays the logo animation by itself (no start button, no sound button), then opens `home.html`. Files: `css/intro.css`, `js/sound.js`, `js/effects.js`, `js/intro.js` |

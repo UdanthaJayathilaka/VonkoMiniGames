@@ -1,0 +1,57 @@
+/* Vonko Mini Games - intro page styles */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;font-family:"Lexend",system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.stage{position:fixed;inset:0;height:100vh;height:100dvh;transition:opacity .5s ease;overflow:hidden;display:grid;place-items:center;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#logo{width:min(88vw,680px);height:auto;overflow:visible;position:relative;z-index:2;opacity:.15}
+.play #logo{opacity:1;animation:wiggle .6s ease-in-out 4.5s}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+
+/* letters */
+.pop,.o,.eye,.s{transform-box:fill-box;transform-origin:50% 100%}
+.eye{transform-origin:50% 50%}
+.play .pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) var(--s) both}
+.play .s{animation:pop .45s cubic-bezier(.2,1.6,.4,1) calc(3s + var(--i)*.07s) both}
+.play .o{animation:hop 1s ease-in-out var(--s) both,settle .35s ease-out calc(var(--s) + 1s) both}
+.play .eye{animation:blink .22s ease-in-out 3.6s,blink .22s ease-in-out 4.2s}
+@keyframes pop{0%{transform:scale(0) rotate(-25deg)}60%{transform:scale(1.25) rotate(6deg)}80%{transform:scale(.92) rotate(-2deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+@keyframes hop{
+ 0%{transform:translate(calc(var(--d)*1500px),0) rotate(0) scale(1,1)}
+ 12%{transform:translate(calc(var(--d)*1275px),-300px) rotate(calc(var(--d)*-14deg)) scale(1,1)}
+ 25%{transform:translate(calc(var(--d)*1050px),0) rotate(0) scale(1.18,.82)}
+ 37%{transform:translate(calc(var(--d)*850px),-300px) rotate(calc(var(--d)*14deg)) scale(1,1)}
+ 50%{transform:translate(calc(var(--d)*650px),0) rotate(0) scale(1.18,.82)}
+ 62%{transform:translate(calc(var(--d)*475px),-230px) rotate(calc(var(--d)*-10deg)) scale(1,1)}
+ 75%{transform:translate(calc(var(--d)*300px),0) rotate(0) scale(1.18,.82)}
+ 87%{transform:translate(calc(var(--d)*150px),-140px) rotate(calc(var(--d)*8deg)) scale(1,1)}
+ 100%{transform:translate(0,0) rotate(0) scale(1.12,.88)}}
+@keyframes settle{0%{transform:translate(0,0) rotate(0) scale(1.12,.88)}45%{transform:translate(0,0) rotate(0) scale(.95,1.07)}100%{transform:translate(0,0) rotate(0) scale(1,1)}}
+
+/* waves */
+.waves{position:absolute;left:0;right:0;bottom:0;height:24vh;z-index:3;pointer-events:none;transform:translateY(105%)}
+.waves svg{width:100%;height:100%;display:block;transform-origin:50% 100%}
+.waves path{animation:drift 7s linear infinite}
+.waves path:nth-child(2){animation-duration:9s;animation-direction:reverse}
+.waves path:nth-child(3){animation-duration:11s}
+@keyframes drift{to{transform:translateX(-1200px)}}
+.play .waves{animation:rise 1s ease-out both}
+.play .waves svg{animation:swell .9s ease-in-out 3.4s}
+@keyframes rise{to{transform:translateY(8%)}}
+@keyframes swell{50%{transform:scaleY(1.5)}}
+
+/* splashes and confetti */
+.fx{position:absolute;z-index:1;pointer-events:none}
+.blob{animation:splat 1.7s ease-out forwards}
+@keyframes splat{0%{transform:scale(.1);opacity:.95}25%{transform:scale(1.15)}45%{transform:scale(1);opacity:.9}100%{transform:scale(1.05);opacity:0}}
+.drop,.conf{animation:fly var(--t,.9s) cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r,0deg)) scale(.7);opacity:0}}
+
+/* fade out at the end, then go to the home page */
+.leaving{opacity:0}
+
+/* small skip link */
+.skip{position:absolute;z-index:5;right:16px;top:calc(env(safe-area-inset-top) + 16px);min-height:44px;display:inline-flex;align-items:center;
+  padding:0 18px;border-radius:999px;border:2px solid #f6c9d6;background:#fff;color:#353537;font:inherit;font-size:1rem;text-decoration:none}
+.skip:focus-visible{outline:3px solid #353537;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.waves path{animation:none}}
